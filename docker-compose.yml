@@ -12,6 +12,23 @@ services:
     command:
       - "start-dev"
 
+  mongodb:
+    container_name: mongodb-pzks
+    image: mongo:7.0
+    ports:
+      - 27017:27017
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin
+      MONGO_INITDB_DATABASE: open-source-lab
+    volumes:
+      - mongodb-data:/data/db
+    networks:
+      - spring-demo
+
 networks:
   spring-demo:
     driver: bridge
+
+volumes:
+  mongodb-data:
